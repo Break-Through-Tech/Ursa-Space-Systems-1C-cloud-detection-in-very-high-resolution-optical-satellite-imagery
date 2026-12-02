@@ -143,7 +143,7 @@ It returns:
 
 ## Hosting
 
-A live copy is on Chidera's school web space: <https://web.njit.edu/~cwo3/mock-web-demo/methods.html>.
+A live copy is on Chidera's school web space: <https://web.njit.edu/~cwo3/mock-web-demo/cloud-segmentation-app.html>.
 
 ### GitHub Pages
 
