@@ -143,7 +143,7 @@ It returns:
 
 ## Hosting
 
-A live copy is on Chidera's school web space: <https://web.njit.edu/~cwo3/breakthroughtechApp/cloud-segmentation-app.html>. It may be behind this branch until the new files are uploaded there.
+A live copy is on Chidera's school web space: <https://web.njit.edu/~cwo3/mock-web-demo/methods.html>.
 
 ### GitHub Pages
 
