@@ -127,11 +127,11 @@ METADATA_MAP = {
         "desc": "Optical VHR satellite imagery capturing smoke haze and distinct cumulus cloud formations along the perimeter."
     },
     "Yellowknife_2023-08-08_104001008B463900_102020031213_topright": {
-        "title": "Tile 2: Yellowknife — Clear Terrain & Water Bodies",
-        "desc": "Control tile demonstrating false-positive resistance across roadways, boreal forests, and lakes with near-zero cloud cover."
+        "title": "Tile 3: Yellowknife — Clear Terrain & Water Bodies",
+        "desc": "Control tile with almost no cloud: roadways, boreal forest and lakes. OmniCloudMask correctly finds no cloud, but SAM marks 84.5% of the tile as cloud (a false positive); the consensus filters it out because OCM disagrees."
     },
     "Kelowna_2023-08-21_104001008A8DAA00_013331213232_topright": {
-        "title": "Tile 3: Kelowna — Dense Cumulus Cloud Field",
+        "title": "Tile 2: Kelowna — Dense Cumulus Cloud Field",
         "desc": "Heavy cloud field testing multi-cluster boundary detection and consensus intersection metrics."
     },
     "Yellowknife_2023-08-15_104001008892B200_102020031213_topright": {

@@ -15,7 +15,7 @@ const SAMPLES_MANIFEST = [
   },
   {
     "id": "sample_2",
-    "title": "Tile 3: Kelowna \u2014 Dense Cumulus Cloud Field",
+    "title": "Tile 2: Kelowna \u2014 Dense Cumulus Cloud Field",
     "desc": "Heavy cloud field testing multi-cluster boundary detection and consensus intersection metrics.",
     "orig": "samples/sample_2_orig.jpg",
     "consensus": "samples/sample_2_consensus.png",
@@ -29,8 +29,8 @@ const SAMPLES_MANIFEST = [
   },
   {
     "id": "sample_3",
-    "title": "Tile 2: Yellowknife \u2014 Clear Terrain & Water Bodies",
-    "desc": "Control tile demonstrating false-positive resistance across roadways, boreal forests, and lakes with near-zero cloud cover.",
+    "title": "Tile 3: Yellowknife \u2014 Clear Terrain & Water Bodies",
+    "desc": "Control tile with almost no cloud: roadways, boreal forest and lakes. OmniCloudMask correctly finds no cloud, but SAM marks 84.5% of the tile as cloud (a false positive); the consensus filters it out because OCM disagrees.",
     "orig": "samples/sample_3_orig.jpg",
     "consensus": "samples/sample_3_consensus.png",
     "sam": "samples/sample_3_sam.png",
