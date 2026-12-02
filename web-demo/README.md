@@ -86,7 +86,9 @@ Four tiles run through Chidera's ensemble: SAM (Segment Anything, ViT-B) is prom
 | `sample_3` | Tile 3: Yellowknife, Clear Terrain & Water Bodies | 84.52% | 0% | 0% |
 | `sample_4` | Tile 4: Yellowknife, Heavy Overcast & Wildfire Plume | 99.28% | 95.84% | 95.14% |
 
-Layers: **Consensus** (yellow, where SAM and OCM agree), **SAM** (green) and **OmniCloudMask** (red). There are no hand-checked masks for these tiles, so the Ground truth tab is greyed out. Numbers are the share of the tile marked as cloud. On `sample_3`, SAM marks 84.5% of a clear tile as cloud; OCM finds none, so the consensus is empty. Because neither the OCM nor the consensus overlay has anything to draw there, `sample_3_omni.png` and `sample_3_consensus.png` are identical, which is expected.
+Layers: **Consensus** (yellow, where SAM and OCM agree), **SAM** (green) and **OmniCloudMask** (red). There are no hand-checked masks for these tiles, so the Ground truth tab is greyed out. Numbers are the share of the tile marked as cloud. On `sample_3`, SAM marks 84.5% of a clear tile as cloud; OCM finds none, so the consensus is empty. Because neither the OCM nor the consensus overlay has anything to draw there, `sample_3_omni.jpg` and `sample_3_consensus.jpg` show the original image unchanged, which is expected.
+
+The overlays are saved as JPG (quality 88), not PNG. They are photos with colored masks drawn on, so JPG makes them about 6× smaller with no visible difference.
 
 To rebuild these tiles, put the source images in a `sample_inputs/` folder and run `python generate_samples.py`. It rewrites `samples_data.js` and the overlays in `samples/`.
 
@@ -153,8 +155,7 @@ Pages only serves static files, so `server.py` doesn't run there. The pages and 
 
 ## Known issues
 
-- The ensemble tile PNGs are 4–6 MB each, which slows the page down.
-- No method scores (IoU, precision, recall, F1) are shown yet. They'll be added once the benchmark has been run.
+- The results table on the home page is copied by hand from `results/2026-12-02_ocm_assisted_85/summary_scores.csv`. Update it if the benchmark is run again.
 
 ## Credits
 

@@ -200,6 +200,21 @@
     }
     @keyframes pulse { to { box-shadow: 0 0 0 10px rgba(245, 165, 36, 0); } }
 
+    /* ---------- Results tables ---------- */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card-solid); }
+    .results-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; font-variant-numeric: tabular-nums; }
+    .results-table caption {
+      caption-side: top; text-align: left; padding: 12px 16px 4px; font-weight: 700; color: var(--text);
+    }
+    .results-table th, .results-table td { padding: 10px 16px; text-align: right; white-space: nowrap; }
+    .results-table th:first-child, .results-table td:first-child { text-align: left; }
+    .results-table thead th {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700;
+      color: var(--text-muted); border-bottom: 1px solid var(--border);
+    }
+    .results-table tbody tr + tr td { border-top: 1px solid var(--border); }
+    .results-table td { color: var(--text); }
+
     /* ---------- Methods ---------- */
     .method-group-title {
       font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700;

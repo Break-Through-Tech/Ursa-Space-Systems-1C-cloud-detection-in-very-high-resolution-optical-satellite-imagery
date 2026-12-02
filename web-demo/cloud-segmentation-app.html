@@ -68,7 +68,61 @@
         <figcaption><strong>Bright ground, no cloud</strong>The sand and gravel on the right are as bright as cloud. A good detector should leave this crop empty. <code>test_12_c1</code></figcaption>
       </figure>
     </div>
-    <div class="status-note"><span><strong>Work in progress.</strong> Scores for each method will be added once the ground-truth masks are finished and the benchmark has been run.</span></div>
+  </section>
+
+  <section class="section reveal" id="results">
+    <div class="section-head">
+      <h2 class="section-title">Preliminary results</h2>
+      <p class="section-lead">All five methods scored against our 85 hand-checked crops. Thresholds were picked on the 65 validation crops; the 20 test crops were held out until the end. Scores are per pixel, cloud vs. not cloud, added up over all crops.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="results-table">
+        <caption>Test set (20 crops)</caption>
+        <thead><tr><th>Method</th><th>IoU</th><th>F1</th><th>Precision</th><th>Recall</th><th>Smoke called cloud</th></tr></thead>
+        <tbody>
+          <tr><td>Brightness + whiteness</td><td>0.59</td><td>0.74</td><td>0.59</td><td>0.99</td><td>100%</td></tr>
+          <tr><td>Dark-channel prior</td><td>0.59</td><td>0.74</td><td>0.59</td><td>0.99</td><td>100%</td></tr>
+          <tr><td>HOT</td><td>0.58</td><td>0.74</td><td>0.60</td><td>0.95</td><td>100%</td></tr>
+          <tr><td>Otsu (no tuning)</td><td>0.35</td><td>0.52</td><td>0.47</td><td>0.58</td><td>87%</td></tr>
+          <tr><td>OmniCloudMask</td><td>0.46</td><td>0.63</td><td>0.65</td><td>0.60</td><td>78%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="more">
+      <summary>Validation set (65 crops)</summary>
+      <div class="more-body">
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead><tr><th>Method</th><th>IoU</th><th>F1</th><th>Precision</th><th>Recall</th><th>Smoke called cloud</th></tr></thead>
+            <tbody>
+              <tr><td>Brightness + whiteness</td><td>0.80</td><td>0.89</td><td>0.89</td><td>0.89</td><td>69%</td></tr>
+              <tr><td>Dark-channel prior</td><td>0.78</td><td>0.88</td><td>0.89</td><td>0.87</td><td>73%</td></tr>
+              <tr><td>HOT</td><td>0.75</td><td>0.86</td><td>0.77</td><td>0.96</td><td>88%</td></tr>
+              <tr><td>Otsu (no tuning)</td><td>0.52</td><td>0.68</td><td>0.81</td><td>0.59</td><td>43%</td></tr>
+              <tr><td>OmniCloudMask</td><td>0.76</td><td>0.86</td><td>0.90</td><td>0.82</td><td>45%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <div class="info-grid">
+      <div class="card">
+        <h3>What stands out</h3>
+        <ul>
+          <li>Tuned on our crops, the simple brightness rules match or beat OmniCloudMask on IoU.</li>
+          <li>They do it by calling almost everything bright "cloud", including all of the wildfire smoke in the test crops.</li>
+          <li>OmniCloudMask confuses smoke with cloud less often, but misses more real cloud.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Read with care</h3>
+        <ul>
+          <li>The test set is small and lopsided: 10 of 20 crops have no cloud, and much of the rest is smoke.</li>
+          <li>OmniCloudMask was run fresh at 10&nbsp;m resolution without NIR, so its numbers here don't exactly match the draft masks shown on the Explore page.</li>
+          <li>These masks started from OCM drafts. We still plan to score on Pari's hand-only masks and compare.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="section reveal">

@@ -2,7 +2,7 @@
 
 Classical signal processing vs. pretrained deep learning models. Ursa Space Systems 1C, Break Through Tech AI Studio, Fall 2026.
 
-> This README is a work in progress. We'll fill in the results once the ground-truth masks are done and every method has been scored.
+> This README is a work in progress. The 85 OCM-assisted ground-truth masks are done and the first benchmark run is in [Results](#results). Scoring on Pari's hand-only masks is still to come.
 
 ## Team
 
@@ -21,7 +21,7 @@ Challenge Advisor: John Savage (Ursa Space Systems). AI Studio Coach: Julio Cont
 - Comparing classical, RGB-only cloud-detection methods against a pretrained cloud-segmentation model (OmniCloudMask) on 30–50 cm Maxar imagery.
 - There's no ground truth for this imagery, so we're labeling our own masks by hand.
 - Every method gets scored the same way: per-pixel IoU, precision, recall and F1 for cloud vs. non-cloud, plus a look at where each one fails (thin cloud, smoke, and bright surfaces like rooftops, sand and snow).
-- Final results will go here once the comparison is finished.
+- First results (85 crops): once tuned on our validation crops, the simple brightness rules match or beat OmniCloudMask on IoU, but they label almost all wildfire smoke as cloud. See [Results](#results).
 
 ## Setup
 
@@ -337,13 +337,44 @@ Chidera writes up each meeting and posts it in [`progressReport/`](progressRepor
 
 ## Results
 
-Still in progress. We'll add results once the ground-truth masks are finished and every method has been scored.
+First run, Dec 2, 2026: `cloud_baselines_benchmark.ipynb` on Nurbu's 85 OCM-assisted masks (65 validation, 20 test), with images shrunk to 512×512 and OCM run live (`OCM_MODE = "live"`). Thresholds were picked on validation only. Scores are per pixel, cloud vs. not cloud, summed over all crops in the split. Smoke and unsure pixels are left out of IoU/F1; "smoke called cloud" is the share of smoke pixels each method marks as cloud.
+
+**Test (20 crops)**
+
+| Method | IoU | F1 | Precision | Recall | Smoke called cloud |
+|---|---:|---:|---:|---:|---:|
+| Brightness + whiteness | 0.590 | 0.742 | 0.593 | 0.993 | 100% |
+| Dark-channel prior | 0.590 | 0.742 | 0.593 | 0.991 | 100% |
+| HOT | 0.580 | 0.735 | 0.597 | 0.954 | 100% |
+| Otsu (no tuning) | 0.353 | 0.522 | 0.472 | 0.583 | 87% |
+| OmniCloudMask | 0.455 | 0.625 | 0.653 | 0.600 | 78% |
+
+**Validation (65 crops)**
+
+| Method | IoU | F1 | Precision | Recall | Smoke called cloud |
+|---|---:|---:|---:|---:|---:|
+| Brightness + whiteness | 0.802 | 0.890 | 0.891 | 0.889 | 69% |
+| Dark-channel prior | 0.782 | 0.878 | 0.887 | 0.869 | 73% |
+| HOT | 0.747 | 0.855 | 0.770 | 0.960 | 88% |
+| Otsu (no tuning) | 0.518 | 0.682 | 0.813 | 0.587 | 43% |
+| OmniCloudMask | 0.756 | 0.861 | 0.904 | 0.822 | 45% |
+
+Tuned thresholds: brightness ≥ 0.40 and whiteness ≤ 0.20; dark channel ≥ 0.335 (15 px patch); HOT ≥ 0.0 with clear-sky line blue = 0.874 × red + 20.6.
+
+What to take from this:
+- The tuned brightness rules match or beat OCM on IoU, but mostly by calling everything bright "cloud". On test they catch nearly all cloud (recall 0.99) and also mark 100% of the smoke as cloud.
+- OCM mistakes smoke for cloud less often but misses more real cloud on test (recall 0.60).
+- Test scores are much lower than validation for every method. The test set is small and lopsided: 10 of the 20 crops have no cloud, and much of the rest is smoke.
+- Live OCM is not identical to the drafts the masks started from (for example, `test_05_c2` was 100% cloud in the draft and is 48% live). On average, 24.6% of pixels differ between the live OCM output and the final masks (`gt_vs_ocm_changes.csv`).
+- In `per_image_scores.csv`, a crop with no cloud that a method correctly leaves empty gets IoU 0, not "n/a". Use the summary table, not per-crop medians.
+
+The full outputs are in [`results/2026-12-02_ocm_assisted_85/`](results/2026-12-02_ocm_assisted_85/): summary and per-crop scores, the settings used, a bar chart (`test_scores.png`) and example error maps (`test_examples.png`).
 
 ## Next steps
 
-- Finish the hand-labeled masks for train, validation and test.
-- Run the benchmark on Nurbu's OCM-assisted masks and on Pari's hand-only masks, and compare the two.
-- Add the results to this README.
+- Run the benchmark on Pari's hand-only masks and compare with the OCM-assisted results above.
+- Score clear crops as "n/a" instead of 0 in the per-crop table, and add more cloudy crops to the test set.
+- Save OCM's original draft predictions to `_ocm_predictions/` so the benchmark can score the drafts as well as a live run.
 - Find out whether NIR is available (stretch goal 2).
 - Move the notebook code into `src/` (preprocessing, evaluation, inference) with a `cli.py`, like our CA recommended.
 
