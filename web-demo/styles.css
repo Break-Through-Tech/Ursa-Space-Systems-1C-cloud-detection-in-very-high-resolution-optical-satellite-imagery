@@ -313,6 +313,8 @@
       background: #fff; border: 1px solid var(--border); color: var(--text);
       padding: 7px 12px; border-radius: 8px; font-size: 0.88rem; font-family: ui-monospace, monospace;
     }
+    .backend-note { flex-basis: 100%; margin: 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; }
+    .backend-note code { font-size: 0.82rem; }
     .status-indicator { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text-muted); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa9bb; }
     .dot.connected { background: var(--green); }
@@ -322,12 +324,13 @@
     .app-grid { display: grid; grid-template-columns: minmax(300px, 0.85fr) 1.5fr; gap: 20px; align-items: start; }
     @media (max-width: 900px) { .app-grid { grid-template-columns: 1fr; } }
 
-    .sample-list { display: flex; flex-direction: column; gap: 8px; max-height: 720px; overflow-y: auto; padding-right: 4px; }
+    .sample-list { display: flex; flex-direction: column; gap: 8px; }
     .sample-section {
       font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted);
       font-weight: 700; margin: 6px 0 2px;
     }
     .sample-section:not(:first-child) { margin-top: 14px; }
+    .sample-section-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; margin: -4px 0 2px; }
     .sample-item {
       display: flex; align-items: center; gap: 12px;
       background: #fff;

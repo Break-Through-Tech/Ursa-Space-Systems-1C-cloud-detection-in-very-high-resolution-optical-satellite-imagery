@@ -123,20 +123,20 @@ def process_tile(img_path, brightness=-100, contrast=1.5, whiteness_threshold=17
 # Known metadata descriptions for your 4 satellite tiles
 METADATA_MAP = {
     "Kelowna_2023-08-21_104001008A8DAA00_013331213211_bottomright": {
-        "title": "Tile 1: Kelowna Wildfire — Thin Haze & Edge Clouds",
-        "desc": "Optical VHR satellite imagery capturing smoke haze and distinct cumulus cloud formations along the perimeter."
+        "title": "Tile 1: Kelowna, smoke haze and edge clouds",
+        "desc": "Smoke haze across the tile, with cumulus clouds along the edge."
     },
     "Yellowknife_2023-08-08_104001008B463900_102020031213_topright": {
-        "title": "Tile 3: Yellowknife — Clear Terrain & Water Bodies",
-        "desc": "Control tile with almost no cloud: roadways, boreal forest and lakes. OmniCloudMask correctly finds no cloud, but SAM marks 84.5% of the tile as cloud (a false positive); the consensus filters it out because OCM disagrees."
+        "title": "Tile 3: Yellowknife, clear ground and lakes",
+        "desc": "Almost no cloud: roads, boreal forest and lakes. OmniCloudMask finds no cloud, but SAM marks 84.5% of the tile as cloud. The consensus drops it because OCM disagrees."
     },
     "Kelowna_2023-08-21_104001008A8DAA00_013331213232_topright": {
-        "title": "Tile 2: Kelowna — Dense Cumulus Cloud Field",
-        "desc": "Heavy cloud field testing multi-cluster boundary detection and consensus intersection metrics."
+        "title": "Tile 2: Kelowna, dense cumulus field",
+        "desc": "Many separate cumulus clouds, so there are lots of cloud edges to get right."
     },
     "Yellowknife_2023-08-15_104001008892B200_102020031213_topright": {
-        "title": "Tile 4: Yellowknife — Heavy Overcast & Wildfire Plume",
-        "desc": "Challenging atmospheric scenario distinguishing dense cloud layers from surrounding wildfire particulate."
+        "title": "Tile 4: Yellowknife, heavy overcast and smoke plume",
+        "desc": "Thick cloud next to a wildfire smoke plume, to see whether the methods can tell them apart."
     }
 }
 

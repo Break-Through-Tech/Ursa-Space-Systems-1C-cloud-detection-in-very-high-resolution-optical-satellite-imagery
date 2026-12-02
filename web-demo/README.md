@@ -77,14 +77,14 @@ It rewrites `gt_samples_data.js` and the `samples/gt_*.jpg` images.
 
 ### SAM + OmniCloudMask ensemble
 
-Four tiles run through Chidera's ensemble: SAM (Segment Anything, ViT-B) is prompted from bright, white pixels, and its mask is combined with OmniCloudMask's.
+Four tiles run through Chidera and Pari's ensemble: SAM (Segment Anything, ViT-B) is prompted from bright, white pixels, and its mask is combined with OmniCloudMask's.
 
 | Sample | Title on the site | SAM | OCM | Consensus |
 |---|---|---:|---:|---:|
-| `sample_1` | Tile 1: Kelowna Wildfire, Thin Haze & Edge Clouds | 12.57% | 16.96% | 10.34% |
-| `sample_2` | Tile 2: Kelowna, Dense Cumulus Cloud Field | 99.94% | 89.47% | 89.41% |
-| `sample_3` | Tile 3: Yellowknife, Clear Terrain & Water Bodies | 84.52% | 0% | 0% |
-| `sample_4` | Tile 4: Yellowknife, Heavy Overcast & Wildfire Plume | 99.28% | 95.84% | 95.14% |
+| `sample_1` | Tile 1: Kelowna, smoke haze and edge clouds | 12.57% | 16.96% | 10.34% |
+| `sample_2` | Tile 2: Kelowna, dense cumulus field | 99.94% | 89.47% | 89.41% |
+| `sample_3` | Tile 3: Yellowknife, clear ground and lakes | 84.52% | 0% | 0% |
+| `sample_4` | Tile 4: Yellowknife, heavy overcast and smoke plume | 99.28% | 95.84% | 95.14% |
 
 Layers: **Consensus** (yellow, where SAM and OCM agree), **SAM** (green) and **OmniCloudMask** (red). There are no hand-checked masks for these tiles, so the Ground truth tab is greyed out. Numbers are the share of the tile marked as cloud. On `sample_3`, SAM marks 84.5% of a clear tile as cloud; OCM finds none, so the consensus is empty. Because neither the OCM nor the consensus overlay has anything to draw there, `sample_3_omni.jpg` and `sample_3_consensus.jpg` show the original image unchanged, which is expected.
 
@@ -159,4 +159,4 @@ Pages only serves static files, so `server.py` doesn't run there. The pages and 
 
 ## Credits
 
-Imagery: [Maxar Open Data Program](https://radiantearth.github.io/stac-browser/#/external/maxar-opendata.s3.amazonaws.com/events/catalog.json) (CC BY-NC 4.0). Models: [OmniCloudMask](https://github.com/DPIRD-DMA/OmniCloudMask) (Wright et al., 2025, MIT license) and [Segment Anything](https://github.com/facebookresearch/segment-anything) (Meta AI, Apache 2.0). Website and SAM + OCM ensemble by Chidera Okafor; ground-truth crops, Methods page and redesign by Nurbu Lama. See the [main README](../README.md) for the full team.
+Imagery: [Maxar Open Data Program](https://radiantearth.github.io/stac-browser/#/external/maxar-opendata.s3.amazonaws.com/events/catalog.json) (CC BY-NC 4.0). Models: [OmniCloudMask](https://github.com/DPIRD-DMA/OmniCloudMask) (Wright et al., 2025, MIT license) and [Segment Anything](https://github.com/facebookresearch/segment-anything) (Meta AI, Apache 2.0). Website by Chidera Okafor; SAM + OCM ensemble by Chidera Okafor and Pari Panchal; ground-truth crops, Methods page and redesign by Nurbu Lama. See the [main README](../README.md) for the full team.
