@@ -160,14 +160,14 @@ def main():
 
         base_id = f"sample_{idx}"
         orig_name = f"{base_id}_orig.jpg"
-        sam_name = f"{base_id}_sam.png"
-        omni_name = f"{base_id}_omni.png"
-        cons_name = f"{base_id}_consensus.png"
+        sam_name = f"{base_id}_sam.jpg"
+        omni_name = f"{base_id}_omni.jpg"
+        cons_name = f"{base_id}_consensus.jpg"
 
         cv2.imwrite(os.path.join(output_dir, orig_name), res["original"])
-        cv2.imwrite(os.path.join(output_dir, sam_name), res["sam"])
-        cv2.imwrite(os.path.join(output_dir, omni_name), res["omni"])
-        cv2.imwrite(os.path.join(output_dir, cons_name), res["consensus"])
+        cv2.imwrite(os.path.join(output_dir, sam_name), res["sam"], [cv2.IMWRITE_JPEG_QUALITY, 88])
+        cv2.imwrite(os.path.join(output_dir, omni_name), res["omni"], [cv2.IMWRITE_JPEG_QUALITY, 88])
+        cv2.imwrite(os.path.join(output_dir, cons_name), res["consensus"], [cv2.IMWRITE_JPEG_QUALITY, 88])
 
         # Match metadata or generate default
         key = os.path.splitext(fname)[0]
