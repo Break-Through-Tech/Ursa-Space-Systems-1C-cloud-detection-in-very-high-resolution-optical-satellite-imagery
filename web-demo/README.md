@@ -82,11 +82,11 @@ Four tiles run through Chidera's ensemble: SAM (Segment Anything, ViT-B) is prom
 | Sample | Title on the site | SAM | OCM | Consensus |
 |---|---|---:|---:|---:|
 | `sample_1` | Tile 1: Kelowna Wildfire, Thin Haze & Edge Clouds | 12.57% | 16.96% | 10.34% |
-| `sample_2` | Tile 3: Kelowna, Dense Cumulus Cloud Field | 99.94% | 89.47% | 89.41% |
-| `sample_3` | Tile 2: Yellowknife, Clear Terrain & Water Bodies | 84.52% | 0% | 0% |
+| `sample_2` | Tile 2: Kelowna, Dense Cumulus Cloud Field | 99.94% | 89.47% | 89.41% |
+| `sample_3` | Tile 3: Yellowknife, Clear Terrain & Water Bodies | 84.52% | 0% | 0% |
 | `sample_4` | Tile 4: Yellowknife, Heavy Overcast & Wildfire Plume | 99.28% | 95.84% | 95.14% |
 
-Layers: **Consensus** (yellow, where SAM and OCM agree), **SAM** (green) and **OmniCloudMask** (red). There are no hand-checked masks for these tiles, so the Ground truth tab is greyed out. Numbers are the share of the tile marked as cloud.
+Layers: **Consensus** (yellow, where SAM and OCM agree), **SAM** (green) and **OmniCloudMask** (red). There are no hand-checked masks for these tiles, so the Ground truth tab is greyed out. Numbers are the share of the tile marked as cloud. On `sample_3`, SAM marks 84.5% of a clear tile as cloud; OCM finds none, so the consensus is empty. Because neither the OCM nor the consensus overlay has anything to draw there, `sample_3_omni.png` and `sample_3_consensus.png` are identical, which is expected.
 
 To rebuild these tiles, put the source images in a `sample_inputs/` folder and run `python generate_samples.py`. It rewrites `samples_data.js` and the overlays in `samples/`.
 
@@ -153,9 +153,6 @@ Pages only serves static files, so `server.py` doesn't run there. The pages and 
 
 ## Known issues
 
-- On the ensemble tiles, the "Tile" numbers in the titles don't match the sample order (`sample_2` is titled Tile 3, and `sample_3` is titled Tile 2).
-- `sample_3` is described as clear terrain, but SAM marks 84.5% of it as cloud. That's a real SAM failure, but the description doesn't mention it.
-- `sample_3_omni.png` and `sample_3_consensus.png` are the same size to the byte, so they may be duplicates.
 - The ensemble tile PNGs are 4–6 MB each, which slows the page down.
 - No method scores (IoU, precision, recall, F1) are shown yet. They'll be added once the benchmark has been run.
 
