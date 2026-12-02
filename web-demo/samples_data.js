@@ -1,8 +1,8 @@
 const SAMPLES_MANIFEST = [
   {
     "id": "sample_1",
-    "title": "Tile 1: Kelowna Wildfire \u2014 Thin Haze & Edge Clouds",
-    "desc": "Optical VHR satellite imagery capturing smoke haze and distinct cumulus cloud formations along the perimeter.",
+    "title": "Tile 1: Kelowna, smoke haze and edge clouds",
+    "desc": "Smoke haze across the tile, with cumulus clouds along the edge.",
     "orig": "samples/sample_1_orig.jpg",
     "consensus": "samples/sample_1_consensus.jpg",
     "sam": "samples/sample_1_sam.jpg",
@@ -15,8 +15,8 @@ const SAMPLES_MANIFEST = [
   },
   {
     "id": "sample_2",
-    "title": "Tile 2: Kelowna \u2014 Dense Cumulus Cloud Field",
-    "desc": "Heavy cloud field testing multi-cluster boundary detection and consensus intersection metrics.",
+    "title": "Tile 2: Kelowna, dense cumulus field",
+    "desc": "Many separate cumulus clouds, so there are lots of cloud edges to get right.",
     "orig": "samples/sample_2_orig.jpg",
     "consensus": "samples/sample_2_consensus.jpg",
     "sam": "samples/sample_2_sam.jpg",
@@ -29,8 +29,8 @@ const SAMPLES_MANIFEST = [
   },
   {
     "id": "sample_3",
-    "title": "Tile 3: Yellowknife \u2014 Clear Terrain & Water Bodies",
-    "desc": "Control tile with almost no cloud: roadways, boreal forest and lakes. OmniCloudMask correctly finds no cloud, but SAM marks 84.5% of the tile as cloud (a false positive); the consensus filters it out because OCM disagrees.",
+    "title": "Tile 3: Yellowknife, clear ground and lakes",
+    "desc": "Almost no cloud: roads, boreal forest and lakes. OmniCloudMask finds no cloud, but SAM marks 84.5% of the tile as cloud. The consensus drops it because OCM disagrees.",
     "orig": "samples/sample_3_orig.jpg",
     "consensus": "samples/sample_3_consensus.jpg",
     "sam": "samples/sample_3_sam.jpg",
@@ -43,8 +43,8 @@ const SAMPLES_MANIFEST = [
   },
   {
     "id": "sample_4",
-    "title": "Tile 4: Yellowknife \u2014 Heavy Overcast & Wildfire Plume",
-    "desc": "Challenging atmospheric scenario distinguishing dense cloud layers from surrounding wildfire particulate.",
+    "title": "Tile 4: Yellowknife, heavy overcast and smoke plume",
+    "desc": "Thick cloud next to a wildfire smoke plume, to see whether the methods can tell them apart.",
     "orig": "samples/sample_4_orig.jpg",
     "consensus": "samples/sample_4_consensus.jpg",
     "sam": "samples/sample_4_sam.jpg",

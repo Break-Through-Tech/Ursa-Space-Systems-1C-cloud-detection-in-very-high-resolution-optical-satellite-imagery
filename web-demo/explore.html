@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Explore crops | Cloud Detection Benchmark</title>
+  <meta name="description" content="Compare the original image, our hand-checked masks and each method's cloud mask on crops from the 2023 Canadian wildfires.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -20,7 +22,7 @@
 
   <header class="page-plain">
     <h1>Explore crops</h1>
-    <p>Pick a crop, then switch layers to compare each method's mask with the original image and the hand-checked ground truth.</p>
+    <p>Pick a crop, then switch layers to compare each method's mask with the original image and the hand-checked ground truth. Crops are grouped by who made them.</p>
   </header>
 
   <section class="section" id="explore">
@@ -37,12 +39,13 @@
 
   <!-- Live Backend URL Banner (Shown in Live Mode) -->
   <div class="backend-config" id="liveConfigBanner" style="display: none;">
-    <label for="backendUrl">Backend API Endpoint:</label>
+    <label for="backendUrl">Backend address:</label>
     <input type="text" id="backendUrl" value="http://localhost:8001" placeholder="e.g. https://xxxx.trycloudflare.com">
     <div class="status-indicator">
       <span class="dot" id="statusDot"></span>
       <span id="statusText">Connecting...</span>
     </div>
+    <p class="backend-note">Live mode sends your image to <code>server.py</code>, which runs SAM and OmniCloudMask. The default address only works if you're running the server on your own computer; see the web demo README for how to start it.</p>
   </div>
 
   <!-- Main Grid -->
@@ -65,13 +68,13 @@
         <div class="upload-zone" id="uploadZone">
           <input type="file" id="imageInput" accept="image/*">
           
-          <div id="uploadPromptText" style="font-weight: 500;">Click or drag satellite imagery here</div>
+          <div id="uploadPromptText" style="font-weight: 500;">Click or drag a satellite image here</div>
         </div>
-        <img id="imagePreview" class="preview-box" alt="Input Preview">
+        <img id="imagePreview" class="preview-box" alt="Uploaded image preview">
 
         <div class="control-group" style="margin-top: 14px;">
           <div class="control-header">
-            <span>Brightness Offset</span>
+            <span>Brightness offset</span>
             <span class="control-val" id="brightnessVal">-100</span>
           </div>
           <input type="range" id="brightnessSlider" min="-150" max="150" step="10" value="-100">
@@ -79,7 +82,7 @@
 
         <div class="control-group">
           <div class="control-header">
-            <span>Contrast Multiplier</span>
+            <span>Contrast multiplier</span>
             <span class="control-val" id="contrastVal">1.5</span>
           </div>
           <input type="range" id="contrastSlider" min="0.5" max="3.0" step="0.1" value="1.5">
@@ -87,7 +90,7 @@
 
         <div class="control-group">
           <div class="control-header">
-            <span>Whiteness Prompt Threshold</span>
+            <span>Whiteness threshold (SAM prompts)</span>
             <span class="control-val" id="thresholdVal">175</span>
           </div>
           <input type="range" id="thresholdSlider" min="100" max="250" step="5" value="175">
@@ -95,7 +98,7 @@
 
         <button class="btn-submit" id="submitBtn">
           <div class="spinner" id="spinner"></div>
-          <span id="btnText">Segment Clouds</span>
+          <span id="btnText">Find clouds</span>
         </button>
       </div>
 
@@ -108,16 +111,16 @@
       <!-- Metrics Cards -->
       <div class="metrics-container">
         <div class="metric-card gt">
-          <div class="metric-label">Ground Truth</div>
+          <div class="metric-label">Ground truth</div>
           <div class="metric-value" id="gtMetric">--%</div>
           <div class="metric-sub" id="gtSmokeMetric"></div>
         </div>
         <div class="metric-card consensus">
-          <div class="metric-label">Consensus Mask</div>
+          <div class="metric-label">Consensus</div>
           <div class="metric-value" id="consensusMetric">--%</div>
         </div>
         <div class="metric-card sam">
-          <div class="metric-label">SAM Mask</div>
+          <div class="metric-label">SAM</div>
           <div class="metric-value" id="samMetric">--%</div>
         </div>
         <div class="metric-card omni">
@@ -129,15 +132,15 @@
       <!-- Result Tabs -->
       <div class="tabs-header">
         <button class="tab-btn" data-tab="orig">Original</button>
-        <button class="tab-btn" data-tab="gt">Ground Truth (Blue)</button>
-        <button class="tab-btn active" data-tab="consensus">Consensus (Yellow)</button>
-        <button class="tab-btn" data-tab="sam">SAM (Green)</button>
-        <button class="tab-btn" data-tab="omni">OmniCloud (Red)</button>
+        <button class="tab-btn" data-tab="gt">Ground truth (blue)</button>
+        <button class="tab-btn active" data-tab="consensus">Consensus (yellow)</button>
+        <button class="tab-btn" data-tab="sam">SAM (green)</button>
+        <button class="tab-btn" data-tab="omni">OmniCloudMask (red)</button>
       </div>
 
       <!-- Image Viewer -->
       <div class="result-display">
-        <img id="mainResultImg" class="result-img" alt="Mask Overlay">
+        <img id="mainResultImg" class="result-img" alt="Selected mask layer over the crop">
       </div>
       <div class="legend" id="gtLegend" style="display: none;">
         <span style="--swatch: #388bfd;">Cloud</span>
@@ -186,9 +189,10 @@
 
   const ENSEMBLE_SAMPLES = (typeof SAMPLES_MANIFEST !== 'undefined') ? SAMPLES_MANIFEST : DEFAULT_SAMPLES;
   const GT_SAMPLES = (typeof GT_SAMPLES_MANIFEST !== 'undefined') ? GT_SAMPLES_MANIFEST : [];
+  // One group per person, so it's clear whose work each crop comes from
   const SAMPLE_SECTIONS = [
-    { title: 'SAM + OmniCloudMask ensemble', items: ENSEMBLE_SAMPLES },
-    { title: 'Hand-checked ground truth vs. OmniCloudMask', items: GT_SAMPLES },
+    { title: 'Chidera & Pari: SAM + OmniCloudMask ensemble', desc: 'Full tiles run through SAM and OCM; consensus is where both agree. No hand-checked masks.', items: ENSEMBLE_SAMPLES },
+    { title: 'Nurbu: OCM-assisted ground truth', desc: 'Crops from the benchmark set. OCM drafted each mask, then Nurbu fixed it by hand in CVAT.', items: GT_SAMPLES },
   ].filter(s => s.items.length);
   const SAMPLES = SAMPLE_SECTIONS.flatMap(s => s.items);
 
@@ -219,7 +223,7 @@
 
   let activeMode = 'precomputed';
   let activeSample = SAMPLES[0] || null;
-  let activeTab = 'consensus';
+  let activeTab = (activeSample && activeSample.kind === 'gt') ? 'gt' : 'consensus';
 
   let liveImages = { consensus: '', sam: '', omni: '' };
   let liveMetrics = { consensus: '--', sam: '--', omni: '--' };
@@ -232,6 +236,12 @@
       header.className = 'sample-section';
       header.textContent = section.title;
       sampleListContainer.appendChild(header);
+      if (section.desc) {
+        const desc = document.createElement('div');
+        desc.className = 'sample-section-desc';
+        desc.textContent = section.desc;
+        sampleListContainer.appendChild(desc);
+      }
 
       section.items.forEach(s => {
         const isGt = s.kind === 'gt';
@@ -287,8 +297,8 @@
       samMetric.textContent = fmt(m.sam);
       omniMetric.textContent = fmt(m.omni);
       sampleNote.textContent = activeSample.kind === 'gt'
-        ? `${activeSample.desc} Ground truth: OCM's draft, then fixed by hand in CVAT. Percentages are the share of the crop marked as cloud.`
-        : '';
+        ? `${activeSample.desc} Ground truth by Nurbu: OCM's draft, then fixed by hand in CVAT. Percentages are the share of the crop marked as cloud.`
+        : `${activeSample.desc || ''} SAM + OCM ensemble by Chidera and Pari. There is no hand-checked mask for this tile.`.trim();
 
       if (activeSample[activeTab]) setResultImg(activeSample[activeTab]);
     } else if (activeMode === 'live') {
@@ -373,7 +383,7 @@
       } else throw new Error();
     } catch {
       statusDot.className = 'dot error';
-      statusText.textContent = 'Cannot reach backend (Check URL or start server)';
+      statusText.textContent = 'Can\'t reach the backend. Check the address, or start server.py.';
     }
   }
   backendInput.addEventListener('change', checkBackend);
@@ -404,7 +414,7 @@
 
     submitBtn.disabled = true;
     spinner.style.display = 'inline-block';
-    btnText.textContent = 'Segmenting...';
+    btnText.textContent = 'Working...';
 
     try {
       const resp = await fetch(`${backendUrl}/predict`, { method: 'POST', body: formData });
@@ -421,11 +431,11 @@
 
       renderDisplay();
     } catch (err) {
-      alert(`Error running prediction: ${err.message}. Make sure your backend server is running!`);
+      alert(`Prediction failed: ${err.message}. Check that server.py is running at the address above.`);
     } finally {
       submitBtn.disabled = false;
       spinner.style.display = 'none';
-      btnText.textContent = 'Segment Clouds';
+      btnText.textContent = 'Find clouds';
     }
   });
 
