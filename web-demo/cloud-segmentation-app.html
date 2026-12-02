@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Cloud Detection Benchmark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+  <nav class="topnav" aria-label="Site">
+    <a class="brand" href="cloud-segmentation-app.html">Cloud Detection Benchmark</a>
+    <div class="topnav-links"><a href="cloud-segmentation-app.html" aria-current="page">Home</a><a href="methods.html">Methods</a><a href="explore.html">Explore crops</a><a href="about.html">Team &amp; credits</a></div>
+  </nav>
+
+  <header class="hero-photo">
+    <div class="hero-img" aria-hidden="true"></div>
+    <div class="kicker">Ursa Space Systems 1C &middot; Break Through Tech AI Studio &middot; Fall 2026</div>
+    <h1>Finding clouds in <span style="white-space: nowrap;">very&#8209;high&#8209;resolution</span> satellite imagery</h1>
+    <p class="subtitle">
+      We compare four classical image-processing rules with a pretrained deep-learning model on 30&ndash;50&nbsp;cm
+      imagery from the 2023 Canadian wildfires, scored against cloud masks we checked by hand.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-light" href="explore.html">Explore the crops</a>
+      <a class="btn btn-ghost" href="methods.html">How the methods work</a>
+    </div>
+    <div class="credit">Crop val_39_c1, Yellowknife, Aug 2023 &middot; Maxar Open Data</div>
+  </header>
+
+  <section class="section reveal">
+    <h2 class="section-title">The question</h2>
+    <div class="prose">
+      <p>
+        Clouds hide the ground in optical satellite images, and anything built on top of those images
+        (damage maps, change detection, object counts) goes wrong where they're missed. So finding cloudy
+        pixels is usually one of the first steps in an imagery pipeline.
+      </p>
+      <p>
+        Most cloud detectors were built for 10&ndash;60&nbsp;m imagery like Landsat and Sentinel-2.
+        <strong>We want to know how simple RGB rules and an off-the-shelf model hold up at 30&ndash;50&nbsp;cm</strong>,
+        where you can see single houses and cars, and where there is no existing ground truth to check against.
+      </p>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-head">
+      <h2 class="section-title">Where it gets hard</h2>
+      <p class="section-lead">Three crops from our test set that show the cases we care most about.</p>
+    </div>
+    <div class="figure-grid">
+      <figure class="crop-fig">
+        <img src="samples/gt_test_01_c1_orig.jpg" alt="Flat grey wildfire smoke covering a whole crop" loading="lazy">
+        <figcaption><strong>Smoke that looks like cloud</strong>Almost this whole crop is wildfire smoke. OmniCloudMask calls 90% of it cloud. Our masks label smoke separately. <code>test_01_c1</code></figcaption>
+      </figure>
+      <figure class="crop-fig">
+        <img src="samples/gt_test_03_c1_orig.jpg" alt="Thin, see-through cloud over darker terrain" loading="lazy">
+        <figcaption><strong>Thin cloud with soft edges</strong>Where does the cloud stop? Brightness alone can't tell, and the hand-checked mask trims a lot of OCM's edge. <code>test_03_c1</code></figcaption>
+      </figure>
+      <figure class="crop-fig">
+        <img src="samples/gt_test_12_c1_orig.jpg" alt="Forest with bright sandy clearings and a gravel road" loading="lazy">
+        <figcaption><strong>Bright ground, no cloud</strong>The sand and gravel on the right are as bright as cloud. A good detector should leave this crop empty. <code>test_12_c1</code></figcaption>
+      </figure>
+    </div>
+    <div class="status-note"><span><strong>Work in progress.</strong> Scores for each method will be added once the ground-truth masks are finished and the benchmark has been run.</span></div>
+  </section>
+
+  <section class="section reveal">
+    <h2 class="section-title">On this site</h2>
+    <div class="toc">
+      <a href="methods.html"><span class="toc-title">Methods</span><span class="toc-desc">How each classical rule and OmniCloudMask decides what's cloud, how we made the ground truth, and how we keep the comparison fair.</span><span class="toc-go">&rarr;</span></a>
+      <a href="explore.html"><span class="toc-title">Explore crops</span><span class="toc-desc">Switch between the original image, our hand-checked mask and each model's prediction.</span><span class="toc-go">&rarr;</span></a>
+      <a href="about.html"><span class="toc-title">Team &amp; credits</span><span class="toc-desc">Who did what, and the data, models and people behind the project.</span><span class="toc-go">&rarr;</span></a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Ursa Space Systems 1C &bull; Break Through Tech AI Studio &bull; Fall 2026</p>
+  <p>Imagery: Maxar Open Data Program (CC BY-NC 4.0)</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
