@@ -54,5 +54,53 @@ const SAMPLES_MANIFEST = [
       "omni": 95.84,
       "consensus": 95.14
     }
+  },
+  {
+    "id": "sample_5",
+    "title": "Tile 5: Kelowna, mostly clear with scattered clouds (CVAT)",
+    "desc": "Mostly clear terrain with ~5.6% cloud cover, plus hand-checked CVAT ground truth.",
+    "orig": "samples/sample_5_orig.jpg",
+    "gt": "samples/sample_5_gt.jpg",
+    "consensus": "samples/sample_5_consensus.jpg",
+    "sam": "samples/sample_5_sam.jpg",
+    "omni": "samples/sample_5_omni.jpg",
+    "metrics": {
+      "gt": 5.56,
+      "sam": 3.53,
+      "omni": 16.35,
+      "consensus": 3.19
+    }
+  },
+  {
+    "id": "sample_6",
+    "title": "Tile 6: Kelowna, mixed cloud and clear terrain (CVAT)",
+    "desc": "Roughly half cloud and half terrain (~58.2% cloud) with hand-checked CVAT ground truth.",
+    "orig": "samples/sample_6_orig.jpg",
+    "gt": "samples/sample_6_gt.jpg",
+    "consensus": "samples/sample_6_consensus.jpg",
+    "sam": "samples/sample_6_sam.jpg",
+    "omni": "samples/sample_6_omni.jpg",
+    "metrics": {
+      "gt": 58.15,
+      "sam": 99.96,
+      "omni": 80.86,
+      "consensus": 80.83
+    }
+  },
+  {
+    "id": "sample_7",
+    "title": "Tile 7: Yellowknife, dense overcast cloud cover (CVAT)",
+    "desc": "Heavy cloud cover (~99.6% cloud) with hand-checked CVAT ground truth.",
+    "orig": "samples/sample_7_orig.jpg",
+    "gt": "samples/sample_7_gt.jpg",
+    "consensus": "samples/sample_7_consensus.jpg",
+    "sam": "samples/sample_7_sam.jpg",
+    "omni": "samples/sample_7_omni.jpg",
+    "metrics": {
+      "gt": 99.59,
+      "sam": 30.33,
+      "omni": 95.65,
+      "consensus": 28.05
+    }
   }
 ];
