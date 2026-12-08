@@ -123,20 +123,20 @@ def process_tile(img_path, brightness=-100, contrast=1.5, whiteness_threshold=17
 # Known metadata descriptions for your 4 satellite tiles
 METADATA_MAP = {
     "Kelowna_2023-08-21_104001008A8DAA00_013331213211_bottomright": {
-        "title": "Tile 1: Kelowna Wildfire — Thin Haze & Edge Clouds",
-        "desc": "Optical VHR satellite imagery capturing smoke haze and distinct cumulus cloud formations along the perimeter."
+        "title": "Tile 1: Kelowna, smoke haze and edge clouds",
+        "desc": "Smoke haze across the tile, with cumulus clouds along the edge."
     },
     "Yellowknife_2023-08-08_104001008B463900_102020031213_topright": {
-        "title": "Tile 2: Yellowknife — Clear Terrain & Water Bodies",
-        "desc": "Control tile demonstrating false-positive resistance across roadways, boreal forests, and lakes with near-zero cloud cover."
+        "title": "Tile 3: Yellowknife, clear ground and lakes",
+        "desc": "Almost no cloud: roads, boreal forest and lakes. OmniCloudMask finds no cloud, but SAM marks 84.5% of the tile as cloud. The consensus drops it because OCM disagrees."
     },
     "Kelowna_2023-08-21_104001008A8DAA00_013331213232_topright": {
-        "title": "Tile 3: Kelowna — Dense Cumulus Cloud Field",
-        "desc": "Heavy cloud field testing multi-cluster boundary detection and consensus intersection metrics."
+        "title": "Tile 2: Kelowna, dense cumulus field",
+        "desc": "Many separate cumulus clouds, so there are lots of cloud edges to get right."
     },
     "Yellowknife_2023-08-15_104001008892B200_102020031213_topright": {
-        "title": "Tile 4: Yellowknife — Heavy Overcast & Wildfire Plume",
-        "desc": "Challenging atmospheric scenario distinguishing dense cloud layers from surrounding wildfire particulate."
+        "title": "Tile 4: Yellowknife, heavy overcast and smoke plume",
+        "desc": "Thick cloud next to a wildfire smoke plume, to see whether the methods can tell them apart."
     }
 }
 
@@ -160,14 +160,14 @@ def main():
 
         base_id = f"sample_{idx}"
         orig_name = f"{base_id}_orig.jpg"
-        sam_name = f"{base_id}_sam.png"
-        omni_name = f"{base_id}_omni.png"
-        cons_name = f"{base_id}_consensus.png"
+        sam_name = f"{base_id}_sam.jpg"
+        omni_name = f"{base_id}_omni.jpg"
+        cons_name = f"{base_id}_consensus.jpg"
 
         cv2.imwrite(os.path.join(output_dir, orig_name), res["original"])
-        cv2.imwrite(os.path.join(output_dir, sam_name), res["sam"])
-        cv2.imwrite(os.path.join(output_dir, omni_name), res["omni"])
-        cv2.imwrite(os.path.join(output_dir, cons_name), res["consensus"])
+        cv2.imwrite(os.path.join(output_dir, sam_name), res["sam"], [cv2.IMWRITE_JPEG_QUALITY, 88])
+        cv2.imwrite(os.path.join(output_dir, omni_name), res["omni"], [cv2.IMWRITE_JPEG_QUALITY, 88])
+        cv2.imwrite(os.path.join(output_dir, cons_name), res["consensus"], [cv2.IMWRITE_JPEG_QUALITY, 88])
 
         # Match metadata or generate default
         key = os.path.splitext(fname)[0]

@@ -1,0 +1,13 @@
+{
+  "WORK_SIZE": 512,
+  "OCM_MODE": "live",
+  "n_val": 65,
+  "n_test": 20,
+  "brightness_min": 0.4,
+  "whiteness_max": 0.2,
+  "dark_channel_threshold": 0.33499999999999996,
+  "dark_channel_patch": 15,
+  "hot_threshold": 0.0,
+  "hot_slope": 0.8743775818263844,
+  "hot_intercept": 20.573061410228313
+}

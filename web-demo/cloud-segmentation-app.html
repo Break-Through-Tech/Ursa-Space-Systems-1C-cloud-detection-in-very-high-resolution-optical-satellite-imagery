@@ -3,685 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cloud Detection & Preprocessing | Break Through Tech AI</title>
-  <style>
-    :root {
-      --primary: #c90000; /* NJIT Crimson */
-      --primary-hover: #a30000;
-      --bg: #0d1117;
-      --card-bg: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --text-muted: #8b949e;
-      --green: #2ea043;
-      --yellow: #d29922;
-      --red: #f85149;
-      --blue: #58a6ff;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Header */
-    header {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .badge {
-      background: rgba(201, 0, 0, 0.15);
-      color: #ff7b72;
-      border: 1px solid rgba(201, 0, 0, 0.4);
-      padding: 3px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .badge-blue {
-      background: rgba(88, 166, 255, 0.15);
-      color: #79c0ff;
-      border: 1px solid rgba(88, 166, 255, 0.4);
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    p.subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Navigation Mode Switcher */
-    .mode-switcher {
-      display: flex;
-      background: #11151c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .mode-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-
-    .mode-btn.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(201, 0, 0, 0.3);
-    }
-
-    /* Backend Config Banner */
-    .backend-config {
-      background: #1c2128;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.88rem;
-    }
-
-    .backend-config input {
-      flex: 1;
-      min-width: 260px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-family: monospace;
-    }
-
-    .status-indicator {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%; background: #8b949e;
-    }
-    .dot.connected { background: var(--green); }
-    .dot.error { background: var(--red); }
-
-    /* App Grid */
-    .app-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 900px) {
-      .app-grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #fff;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Sample Selector Grid */
-    .sample-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sample-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #11151c;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .sample-item:hover {
-      border-color: var(--blue);
-      background: rgba(88, 166, 255, 0.05);
-    }
-
-    .sample-item.active {
-      border-color: var(--primary);
-      background: rgba(201, 0, 0, 0.1);
-    }
-
-    .sample-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    .sample-info {
-      flex: 1;
-    }
-
-    .sample-name {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .sample-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* File Upload Box */
-    .upload-zone {
-      border: 2px dashed var(--border);
-      border-radius: 10px;
-      padding: 24px 16px;
-      text-align: center;
-      cursor: pointer;
-      background: #11151c;
-      position: relative;
-    }
-
-    .upload-zone:hover { border-color: var(--blue); }
-
-    .upload-zone input[type="file"] {
-      position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer;
-    }
-
-    .preview-box {
-      display: none; width: 100%; max-height: 220px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); margin-top: 8px;
-    }
-
-    /* Sliders */
-    .control-group { display: flex; flex-direction: column; gap: 6px; }
-    .control-header { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 500; }
-    .control-val { color: var(--blue); font-family: monospace; font-weight: 600; }
-
-    input[type="range"] {
-      -webkit-appearance: none; width: 100%; height: 6px; background: #21262d; border-radius: 3px; outline: none;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); cursor: pointer;
-    }
-
-    .btn-submit {
-      background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 12px 20px; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .btn-submit:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .spinner {
-      display: none; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Metrics Bar */
-    .metrics-container {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    }
-
-    .metric-card {
-      background: #11151c; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; text-align: center;
-    }
-
-    .metric-label {
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px;
-    }
-
-    .metric-value { font-size: 1.35rem; font-weight: 700; color: #fff; }
-    .metric-card.sam .metric-value { color: #3fb950; }
-    .metric-card.omni .metric-value { color: var(--red); }
-    .metric-card.consensus .metric-value { color: #e3b341; }
-
-    /* Results Tabs */
-    .tabs-header { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .tab-btn {
-      background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 6px 14px; font-size: 0.88rem; font-weight: 600; border-radius: 6px; cursor: pointer;
-    }
-    .tab-btn:hover { color: var(--text); background: #21262d; }
-    .tab-btn.active { color: #fff; background: #21262d; border-color: var(--border); }
-
-    .result-display {
-      width: 100%; min-height: 400px; background: #0b0f19; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-
-    .result-img {
-      width: 100%; height: auto; max-height: 480px; object-fit: contain;
-    }
-
-    footer { text-align: center; font-size: 0.82rem; color: var(--text-muted); padding: 12px 0 24px; }
-  </style>
+  <title>Home | Cloud Detection Benchmark</title>
+  <meta name="description" content="We compare four classical RGB cloud-detection rules with OmniCloudMask on 30–50 cm Maxar imagery from the 2023 Canadian wildfires, scored against hand-checked masks.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="container">
 
-  <!-- Header -->
-  <header>
-    <div class="badge-row">
-      <span class="badge">Break Through Tech AI &bull; Ursa Space Systems</span>
-      <span class="badge badge-blue">Interactive Portfolio Demo</span>
-    </div>
-    <h1>⛈️ Cloud Detection & Preprocessing Ensemble</h1>
+  <nav class="topnav" aria-label="Site">
+    <a class="brand" href="cloud-segmentation-app.html">Cloud Detection Benchmark</a>
+    <div class="topnav-links"><a href="cloud-segmentation-app.html" aria-current="page">Home</a><a href="methods.html">Methods</a><a href="explore.html">Explore crops</a><a href="about.html">Team &amp; credits</a></div>
+  </nav>
+
+  <header class="hero-photo">
+    <div class="hero-img" aria-hidden="true"></div>
+    <div class="kicker">Ursa Space Systems 1C &middot; Break Through Tech AI Studio &middot; Fall 2026</div>
+    <h1>Finding clouds in <span style="white-space: nowrap;">very&#8209;high&#8209;resolution</span> satellite imagery</h1>
     <p class="subtitle">
-      Satellite imagery preprocessing, Meta Segment Anything Model (SAM) prompt inference, and OmniCloudMask consensus.
+      We compare four classical image-processing rules with a pretrained deep-learning model on 30&ndash;50&nbsp;cm
+      imagery from the 2023 Canadian wildfires, scored against cloud masks we checked by hand.
     </p>
+    <div class="cta-row">
+      <a class="btn btn-light" href="explore.html">Explore the crops</a>
+      <a class="btn btn-ghost" href="methods.html">How the methods work</a>
+    </div>
+    <div class="credit">Crop val_39_c1, Yellowknife, Aug 2023 &middot; Maxar Open Data</div>
   </header>
 
-  <!-- Navigation Mode Switcher -->
-  <div class="mode-switcher">
-    <button class="mode-btn active" id="btnModePrecomputed">
-      ⚡ Instant Showcase (24/7 Always Ready)
-    </button>
-    <button class="mode-btn" id="btnModeLive">
-      🔬 Live Interactive Testing (Custom Uploads)
-    </button>
-  </div>
-
-  <!-- Live Backend URL Banner (Shown in Live Mode) -->
-  <div class="backend-config" id="liveConfigBanner" style="display: none;">
-    <label for="backendUrl">Backend API Endpoint:</label>
-    <input type="text" id="backendUrl" value="http://localhost:8000" placeholder="e.g. https://xxxx.trycloudflare.com">
-    <div class="status-indicator">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusText">Connecting...</span>
+  <section class="section reveal">
+    <h2 class="section-title">The question</h2>
+    <div class="prose">
+      <p>
+        Clouds hide the ground in optical satellite images, and anything built on top of those images
+        (damage maps, change detection, object counts) goes wrong where they're missed. So finding cloudy
+        pixels is usually one of the first steps in an imagery pipeline.
+      </p>
+      <p>
+        Most cloud detectors were built for 10&ndash;60&nbsp;m imagery like Landsat and Sentinel-2.
+        <strong>We want to know how simple RGB rules and an off-the-shelf model hold up at 30&ndash;50&nbsp;cm</strong>,
+        where you can see single houses and cars, and where there is no existing ground truth to check against.
+      </p>
     </div>
-  </div>
+  </section>
 
-  <!-- Main Grid -->
-  <div class="app-grid">
-
-    <!-- Left Column: Controls (Switches between Precomputed & Live) -->
-    <div class="card" id="cardControls">
-      
-      <!-- Precomputed Selector Panel -->
-      <div id="panelPrecomputed">
-        <h2 class="card-title">Select Satellite Sample</h2>
-        <div class="sample-list" id="sampleListContainer">
-          <!-- Sample items populated by JS -->
-        </div>
-      </div>
-
-      <!-- Live Custom Upload Panel -->
-      <div id="panelLive" style="display: none;">
-        <h2 class="card-title">Upload Custom Satellite Tile</h2>
-        <div class="upload-zone" id="uploadZone">
-          <input type="file" id="imageInput" accept="image/*">
-          <div style="font-size: 2rem;">🛰️</div>
-          <div id="uploadPromptText" style="font-weight: 500;">Click or drag satellite imagery here</div>
-        </div>
-        <img id="imagePreview" class="preview-box" alt="Input Preview">
-
-        <div class="control-group" style="margin-top: 14px;">
-          <div class="control-header">
-            <span>Brightness Offset</span>
-            <span class="control-val" id="brightnessVal">-100</span>
-          </div>
-          <input type="range" id="brightnessSlider" min="-150" max="150" step="10" value="-100">
-        </div>
-
-        <div class="control-group">
-          <div class="control-header">
-            <span>Contrast Multiplier</span>
-            <span class="control-val" id="contrastVal">1.5</span>
-          </div>
-          <input type="range" id="contrastSlider" min="0.5" max="3.0" step="0.1" value="1.5">
-        </div>
-
-        <div class="control-group">
-          <div class="control-header">
-            <span>Whiteness Prompt Threshold</span>
-            <span class="control-val" id="thresholdVal">175</span>
-          </div>
-          <input type="range" id="thresholdSlider" min="100" max="250" step="5" value="175">
-        </div>
-
-        <button class="btn-submit" id="submitBtn">
-          <div class="spinner" id="spinner"></div>
-          <span id="btnText">Segment Clouds</span>
-        </button>
-      </div>
-
+  <section class="section reveal">
+    <div class="section-head">
+      <h2 class="section-title">Where it gets hard</h2>
+      <p class="section-lead">Three crops from our test set that show the cases we care most about.</p>
     </div>
-
-    <!-- Right Column: Results & Overlays -->
-    <div class="card">
-      <h2 class="card-title">Ensemble Overlays & Cloud Coverage</h2>
-
-      <!-- Metrics Cards -->
-      <div class="metrics-container">
-        <div class="metric-card consensus">
-          <div class="metric-label">Consensus Mask</div>
-          <div class="metric-value" id="consensusMetric">--%</div>
-        </div>
-        <div class="metric-card sam">
-          <div class="metric-label">SAM Mask</div>
-          <div class="metric-value" id="samMetric">--%</div>
-        </div>
-        <div class="metric-card omni">
-          <div class="metric-label">OmniCloudMask</div>
-          <div class="metric-value" id="omniMetric">--%</div>
-        </div>
-      </div>
-
-      <!-- Result Tabs -->
-      <div class="tabs-header">
-        <button class="tab-btn active" data-tab="consensus">Consensus (Yellow)</button>
-        <button class="tab-btn" data-tab="sam">SAM (Green)</button>
-        <button class="tab-btn" data-tab="omni">OmniCloud (Red)</button>
-      </div>
-
-      <!-- Image Viewer -->
-      <div class="result-display">
-        <img id="mainResultImg" class="result-img" alt="Mask Overlay">
-      </div>
-
+    <div class="figure-grid">
+      <figure class="crop-fig">
+        <img src="samples/gt_test_01_c1_orig.jpg" alt="Flat grey wildfire smoke covering a whole crop" loading="lazy">
+        <figcaption><strong>Smoke that looks like cloud</strong>Almost this whole crop is wildfire smoke. OmniCloudMask's draft called 90% of it cloud. Our masks label smoke separately. <code>test_01_c1</code></figcaption>
+      </figure>
+      <figure class="crop-fig">
+        <img src="samples/gt_test_03_c1_orig.jpg" alt="Thin, see-through cloud over darker terrain" loading="lazy">
+        <figcaption><strong>Thin cloud with soft edges</strong>Where does the cloud stop? Brightness alone can't tell, and the hand-checked mask trims a lot of OCM's edge. <code>test_03_c1</code></figcaption>
+      </figure>
+      <figure class="crop-fig">
+        <img src="samples/gt_test_12_c1_orig.jpg" alt="Forest with bright sandy clearings and a gravel road" loading="lazy">
+        <figcaption><strong>Bright ground, no cloud</strong>The sand and gravel on the right are as bright as cloud. A good detector should leave this crop empty. <code>test_12_c1</code></figcaption>
+      </figure>
     </div>
+  </section>
 
-  </div>
+  <section class="section reveal" id="results">
+    <div class="section-head">
+      <h2 class="section-title">Preliminary results</h2>
+      <p class="section-lead">All five methods scored against our 85 hand-checked crops. Thresholds were picked on the 65 validation crops; the 20 test crops were held out until the end. Scores are per pixel, cloud vs. not cloud, added up over all crops.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="results-table">
+        <caption>Test set (20 crops)</caption>
+        <thead><tr><th>Method</th><th>IoU</th><th>F1</th><th>Precision</th><th>Recall</th><th>Smoke called cloud</th></tr></thead>
+        <tbody>
+          <tr><td>Brightness + whiteness</td><td>0.59</td><td>0.74</td><td>0.59</td><td>0.99</td><td>100%</td></tr>
+          <tr><td>Dark-channel prior</td><td>0.59</td><td>0.74</td><td>0.59</td><td>0.99</td><td>100%</td></tr>
+          <tr><td>HOT</td><td>0.58</td><td>0.74</td><td>0.60</td><td>0.95</td><td>100%</td></tr>
+          <tr><td>Otsu (no tuning)</td><td>0.35</td><td>0.52</td><td>0.47</td><td>0.58</td><td>87%</td></tr>
+          <tr><td>OmniCloudMask</td><td>0.46</td><td>0.63</td><td>0.65</td><td>0.60</td><td>78%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="more">
+      <summary>Validation set (65 crops)</summary>
+      <div class="more-body">
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead><tr><th>Method</th><th>IoU</th><th>F1</th><th>Precision</th><th>Recall</th><th>Smoke called cloud</th></tr></thead>
+            <tbody>
+              <tr><td>Brightness + whiteness</td><td>0.80</td><td>0.89</td><td>0.89</td><td>0.89</td><td>69%</td></tr>
+              <tr><td>Dark-channel prior</td><td>0.78</td><td>0.88</td><td>0.89</td><td>0.87</td><td>73%</td></tr>
+              <tr><td>HOT</td><td>0.75</td><td>0.86</td><td>0.77</td><td>0.96</td><td>88%</td></tr>
+              <tr><td>Otsu (no tuning)</td><td>0.52</td><td>0.68</td><td>0.81</td><td>0.59</td><td>43%</td></tr>
+              <tr><td>OmniCloudMask</td><td>0.76</td><td>0.86</td><td>0.90</td><td>0.82</td><td>45%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <div class="info-grid">
+      <div class="card">
+        <h3>What stands out</h3>
+        <ul>
+          <li>Tuned on our crops, the simple brightness rules match or beat OmniCloudMask on IoU.</li>
+          <li>They do it by calling almost everything bright "cloud", including all of the wildfire smoke in the test crops.</li>
+          <li>OmniCloudMask confuses smoke with cloud less often, but misses more real cloud.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Read with care</h3>
+        <ul>
+          <li>The test set is small and lopsided: 10 of 20 crops have no cloud, and much of the rest is smoke.</li>
+          <li>OmniCloudMask was run fresh at 10&nbsp;m resolution without NIR, so its numbers here don't exactly match the draft masks shown on the Explore page.</li>
+          <li>These masks started from OCM drafts. We still plan to score on Pari's hand-only masks and compare.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    <p>New Jersey Institute of Technology &bull; Department of Computer Science &bull; Hosted on Highlander AFS</p>
-  </footer>
+  <section class="section reveal">
+    <h2 class="section-title">On this site</h2>
+    <div class="toc">
+      <a href="methods.html"><span class="toc-title">Methods</span><span class="toc-desc">How each classical rule and OmniCloudMask decides what's cloud, how we made the ground truth, and how we keep the comparison fair.</span><span class="toc-go">&rarr;</span></a>
+      <a href="explore.html"><span class="toc-title">Explore crops</span><span class="toc-desc">Switch between the original image, our hand-checked mask and each model's prediction.</span><span class="toc-go">&rarr;</span></a>
+      <a href="about.html"><span class="toc-title">Team &amp; credits</span><span class="toc-desc">Who did what, and the data, models and people behind the project.</span><span class="toc-go">&rarr;</span></a>
+    </div>
+  </section>
 
 </div>
 
-<!-- Load Precomputed Manifest if present -->
-<script src="samples_data.js"></script>
+<footer>
+  <p>Ursa Space Systems 1C &bull; Break Through Tech AI Studio &bull; Fall 2026</p>
+  <p>Imagery: Maxar Open Data Program (CC BY-NC 4.0)</p>
+</footer>
 
-<script>
-  // Fallback sample data in case samples_data.js hasn't been generated yet
-  const DEFAULT_SAMPLES = [
-    {
-      id: "sample_1",
-      title: "Kelowna Wildfire Smoke & Cloud Tile",
-      desc: "Very high-resolution optical satellite imagery (British Columbia)",
-      orig: "samples/sample_1_orig.jpg",
-      consensus: "samples/sample_1_consensus.png",
-      sam: "samples/sample_1_sam.png",
-      omni: "samples/sample_1_omni.png",
-      metrics: { consensus: 24.85, sam: 32.40, omni: 28.10 }
-    },
-    {
-      id: "sample_2",
-      title: "Urban Albedo & Cloud Cover Tile",
-      desc: "Challenging reflective rooftops and surface albedo features",
-      orig: "samples/sample_2_orig.jpg",
-      consensus: "samples/sample_2_consensus.png",
-      sam: "samples/sample_2_sam.png",
-      omni: "samples/sample_2_omni.png",
-      metrics: { consensus: 18.20, sam: 23.50, omni: 20.40 }
-    }
-  ];
-
-  const SAMPLES = (typeof SAMPLES_MANIFEST !== 'undefined') ? SAMPLES_MANIFEST : DEFAULT_SAMPLES;
-
-  // DOM Elements
-  const btnModePrecomputed = document.getElementById('btnModePrecomputed');
-  const btnModeLive = document.getElementById('btnModeLive');
-  const panelPrecomputed = document.getElementById('panelPrecomputed');
-  const panelLive = document.getElementById('panelLive');
-  const liveConfigBanner = document.getElementById('liveConfigBanner');
-  const sampleListContainer = document.getElementById('sampleListContainer');
-
-  const mainResultImg = document.getElementById('mainResultImg');
-  const consensusMetric = document.getElementById('consensusMetric');
-  const samMetric = document.getElementById('samMetric');
-  const omniMetric = document.getElementById('omniMetric');
-  const tabBtns = document.querySelectorAll('.tab-btn');
-
-  let activeMode = 'precomputed';
-  let activeSample = SAMPLES[0] || null;
-  let activeTab = 'consensus';
-
-  let liveImages = { consensus: '', sam: '', omni: '' };
-  let liveMetrics = { consensus: '--', sam: '--', omni: '--' };
-
-  // Render Sample List
-  function initSamples() {
-    sampleListContainer.innerHTML = '';
-    SAMPLES.forEach((s, idx) => {
-      const item = document.createElement('div');
-      item.className = `sample-item ${idx === 0 ? 'active' : ''}`;
-      item.innerHTML = `
-        <div style="font-size: 1.6rem;">🛰️</div>
-        <div class="sample-info">
-          <div class="sample-name">${s.title}</div>
-          <div class="sample-sub">${s.desc || 'Optical satellite tile'} &bull; Consensus: ${s.metrics.consensus}%</div>
-        </div>
-      `;
-      item.addEventListener('click', () => {
-        document.querySelectorAll('.sample-item').forEach(el => el.classList.remove('active'));
-        item.classList.add('active');
-        activeSample = s;
-        renderDisplay();
-      });
-      sampleListContainer.appendChild(item);
-    });
-  }
-
-  // Render Display
-  function renderDisplay() {
-    if (activeMode === 'precomputed' && activeSample) {
-      consensusMetric.textContent = `${activeSample.metrics.consensus}%`;
-      samMetric.textContent = `${activeSample.metrics.sam}%`;
-      omniMetric.textContent = `${activeSample.metrics.omni}%`;
-
-      if (activeTab === 'consensus') mainResultImg.src = activeSample.consensus;
-      else if (activeTab === 'sam') mainResultImg.src = activeSample.sam;
-      else if (activeTab === 'omni') mainResultImg.src = activeSample.omni;
-    } else if (activeMode === 'live') {
-      consensusMetric.textContent = liveMetrics.consensus;
-      samMetric.textContent = liveMetrics.sam;
-      omniMetric.textContent = liveMetrics.omni;
-
-      if (liveImages[activeTab]) {
-        mainResultImg.src = liveImages[activeTab];
-      }
-    }
-  }
-
-  // Switch Modes
-  btnModePrecomputed.addEventListener('click', () => {
-    activeMode = 'precomputed';
-    btnModePrecomputed.classList.add('active');
-    btnModeLive.classList.remove('active');
-    panelPrecomputed.style.display = 'block';
-    panelLive.style.display = 'none';
-    liveConfigBanner.style.display = 'none';
-    renderDisplay();
-  });
-
-  btnModeLive.addEventListener('click', () => {
-    activeMode = 'live';
-    btnModeLive.classList.add('active');
-    btnModePrecomputed.classList.remove('active');
-    panelPrecomputed.style.display = 'none';
-    panelLive.style.display = 'block';
-    liveConfigBanner.style.display = 'flex';
-    checkBackend();
-    renderDisplay();
-  });
-
-  // Tab Buttons
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeTab = btn.getAttribute('data-tab');
-      renderDisplay();
-    });
-  });
-
-  // Live Backend Logic
-  const backendInput = document.getElementById('backendUrl');
-  const statusDot = document.getElementById('statusDot');
-  const statusText = document.getElementById('statusText');
-  const imageInput = document.getElementById('imageInput');
-  const imagePreview = document.getElementById('imagePreview');
-  const uploadPromptText = document.getElementById('uploadPromptText');
-
-  const brightnessSlider = document.getElementById('brightnessSlider');
-  const brightnessVal = document.getElementById('brightnessVal');
-  const contrastSlider = document.getElementById('contrastSlider');
-  const contrastVal = document.getElementById('contrastVal');
-  const thresholdSlider = document.getElementById('thresholdSlider');
-  const thresholdVal = document.getElementById('thresholdVal');
-
-  const submitBtn = document.getElementById('submitBtn');
-  const spinner = document.getElementById('spinner');
-  const btnText = document.getElementById('btnText');
-
-  brightnessSlider.addEventListener('input', (e) => brightnessVal.textContent = e.target.value);
-  contrastSlider.addEventListener('input', (e) => contrastVal.textContent = parseFloat(e.target.value).toFixed(1));
-  thresholdSlider.addEventListener('input', (e) => thresholdVal.textContent = e.target.value);
-
-  async function checkBackend() {
-    const url = backendInput.value.trim().replace(/\/+$/, '');
-    statusDot.className = 'dot';
-    statusText.textContent = 'Connecting...';
-    try {
-      const resp = await fetch(url + '/', { method: 'GET' });
-      if (resp.ok) {
-        statusDot.className = 'dot connected';
-        statusText.textContent = 'Backend online';
-      } else throw new Error();
-    } catch {
-      statusDot.className = 'dot error';
-      statusText.textContent = 'Cannot reach backend (Check URL or start server)';
-    }
-  }
-  backendInput.addEventListener('change', checkBackend);
-
-  imageInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      uploadPromptText.textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        imagePreview.src = ev.target.result;
-        imagePreview.style.display = 'block';
-      };
-      reader.readAsDataURL(file);
-    }
-  });
-
-  submitBtn.addEventListener('click', async () => {
-    const file = imageInput.files[0];
-    if (!file) { alert('Please choose an image first.'); return; }
-
-    const backendUrl = backendInput.value.trim().replace(/\/+$/, '');
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('brightness', brightnessSlider.value);
-    formData.append('contrast', contrastSlider.value);
-    formData.append('whiteness_threshold', thresholdSlider.value);
-
-    submitBtn.disabled = true;
-    spinner.style.display = 'inline-block';
-    btnText.textContent = 'Segmenting...';
-
-    try {
-      const resp = await fetch(`${backendUrl}/predict`, { method: 'POST', body: formData });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-
-      liveMetrics.consensus = `${data.metrics.consensus_coverage}%`;
-      liveMetrics.sam = `${data.metrics.sam_coverage}%`;
-      liveMetrics.omni = `${data.metrics.omni_coverage}%`;
-
-      liveImages.consensus = data.images.consensus;
-      liveImages.sam = data.images.sam;
-      liveImages.omni = data.images.omni;
-
-      renderDisplay();
-    } catch (err) {
-      alert(`Error running prediction: ${err.message}. Make sure your backend server is running!`);
-    } finally {
-      submitBtn.disabled = false;
-      spinner.style.display = 'none';
-      btnText.textContent = 'Segment Clouds';
-    }
-  });
-
-  // Init
-  initSamples();
-  renderDisplay();
-</script>
-
+<script src="site.js"></script>
 </body>
 </html>
