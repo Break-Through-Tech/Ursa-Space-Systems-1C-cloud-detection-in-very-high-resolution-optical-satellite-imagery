@@ -191,7 +191,7 @@
   const GT_SAMPLES = (typeof GT_SAMPLES_MANIFEST !== 'undefined') ? GT_SAMPLES_MANIFEST : [];
   // One group per person, so it's clear whose work each crop comes from
   const SAMPLE_SECTIONS = [
-    { title: 'Chidera & Pari: SAM + OmniCloudMask ensemble', desc: 'Full tiles run through SAM and OCM; consensus is where both agree. No hand-checked masks.', items: ENSEMBLE_SAMPLES },
+    { title: 'Chidera & Pari: SAM + OmniCloudMask ensemble', desc: 'Full tiles run through SAM and OCM; consensus is where both agree (Tiles 5–7 also include CVAT ground truth).', items: ENSEMBLE_SAMPLES },
     { title: 'Nurbu: OCM-assisted ground truth', desc: 'Crops from the benchmark set. OCM drafted each mask, then Nurbu fixed it by hand in CVAT.', items: GT_SAMPLES },
   ].filter(s => s.items.length);
   const SAMPLES = SAMPLE_SECTIONS.flatMap(s => s.items);
@@ -298,7 +298,7 @@
       omniMetric.textContent = fmt(m.omni);
       sampleNote.textContent = activeSample.kind === 'gt'
         ? `${activeSample.desc} Ground truth by Nurbu: OCM's draft, then fixed by hand in CVAT. Percentages are the share of the crop marked as cloud.`
-        : `${activeSample.desc || ''} SAM + OCM ensemble by Chidera and Pari. There is no hand-checked mask for this tile.`.trim();
+        : `${activeSample.desc || ''} SAM + OCM ensemble by Chidera and Pari.${activeSample.gt ? ' Includes hand-checked CVAT ground truth.' : ' There is no hand-checked mask for this tile.'}`.trim();
 
       if (activeSample[activeTab]) setResultImg(activeSample[activeTab]);
     } else if (activeMode === 'live') {
